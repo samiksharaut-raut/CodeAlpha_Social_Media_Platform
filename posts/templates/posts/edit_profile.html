@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - ConnectHub</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'posts/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>ConnectHub</h1>
+    <a href="/">Home</a>
+</header>
+
+<main class="profile-container">
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Profile Picture:</label>
+        <input type="file" name="profile_picture" accept="image/*">
+
+        <br><br>
+
+        <label>Bio:</label>
+        <textarea name="bio" rows="4">{{ profile.bio }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Save Profile</button>
+    </form>
+</main>
+
+</body>
+</html>

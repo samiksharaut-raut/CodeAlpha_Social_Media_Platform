@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile_user.username }} - ConnectHub</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'posts/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>ConnectHub</h1>
+    <a href="/">Home</a>
+</header>
+
+<main class="profile-container">
+
+    <div class="profile-header">
+
+        {% if profile.profile_picture %}
+            <img src="{{ profile.profile_picture.url }}"
+                 alt="Profile Picture"
+                 class="profile-picture">
+        {% else %}
+            <div class="profile-picture default-picture">
+                {{ profile_user.username|first|upper }}
+            </div>
+        {% endif %}
+
+        <div class="profile-info">
+            <h2>{{ profile_user.username }}</h2>
+
+            <p>
+                <strong>{{ posts.count }}</strong> Posts
+                &nbsp;&nbsp;
+                <strong>{{ followers_count }}</strong> Followers
+                &nbsp;&nbsp;
+                <strong>{{ following_count }}</strong> Following
+            </p>
+
+            <p>{{ profile.bio|default:"No bio added yet." }}</p>
+
+            {% if user == profile_user %}
+    <a href="{% url 'edit_profile' %}">Edit Profile</a>
+{% else %}
+    {% if is_following %}
+        <a href="{% url 'follow_user' profile_user.id %}">Unfollow</a>
+    {% else %}
+        <a href="{% url 'follow_user' profile_user.id %}">Follow</a>
+    {% endif %}
+{% endif %}
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Posts</h3>
+
+    {% for post in posts %}
+        <article class="post">
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+        </article>
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+
+</main>
+
+</body>
+</html>
